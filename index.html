@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Automatyzacja Back-Office | Product & Project Lab</title>
+<style>
+  @import url('data:text/css,');
+
+  :root {
+    --bg: #0c0c0b;
+    --bg2: #141412;
+    --bg3: #1c1c19;
+    --border: #2a2a26;
+    --text: #e8e4d8;
+    --muted: #7a7669;
+    --accent: #d4a853;
+    --accent2: #e8c47a;
+    --accent-dim: rgba(212,168,83,0.12);
+    --white: #f5f2eb;
+    --font-display: 'Georgia', serif;
+    --font-mono: 'Courier New', monospace;
+    --font-body: Georgia, 'Times New Roman', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: rgba(12,12,11,0.95);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 9px 18px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent2); }
+
+  /* HERO */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212,168,83,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,168,83,0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(44px, 6vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    max-width: 820px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.65;
+    margin-bottom: 44px;
+    position: relative;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .btn-primary {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 14px 28px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  .btn-ghost {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 14px 28px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); background: var(--accent-dim); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-number span { color: var(--accent); }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
+
+  /* SECTIONS */
+  .section-wrap {
+    padding: 80px 40px;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .section-full-wrap {
+    padding: 80px 40px;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-full-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-tag::before { content: '//'; opacity: 0.5; }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(30px, 3.5vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .section-lead {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.65;
+    margin-bottom: 52px;
+  }
+
+  /* PROBLEM GRID */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .problem-item {
+    background: var(--bg2);
+    padding: 32px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+  .problem-item:hover { background: var(--bg3); }
+
+  .problem-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.3s;
+  }
+  .problem-item:hover::before { height: 100%; }
+
+  .problem-icon { font-size: 24px; margin-bottom: 14px; }
+
+  .problem-item h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .problem-item p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* PACKAGES */
+  .packages-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .package-card {
+    background: var(--bg2);
+    padding: 36px 30px;
+    position: relative;
+  }
+
+  .package-card.featured {
+    background: var(--bg3);
+    outline: 1px solid var(--accent);
+    outline-offset: -1px;
+  }
+
+  .package-badge {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 4px 10px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+
+  .package-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .package-price {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .package-price strong { font-size: 20px; color: var(--accent); font-weight: 400; }
+
+  .package-desc { font-size: 14px; color: var(--muted); margin-bottom: 22px; line-height: 1.6; }
+
+  .package-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .package-features li {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .package-features li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+  /* TABS + WORKFLOWS */
+  .tabs {
+    display: flex;
+    background: var(--border);
+    gap: 2px;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+  }
+
+  .tab {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 12px 22px;
+    background: var(--bg2);
+    color: var(--muted);
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    flex: 1;
+    min-width: 100px;
+  }
+  .tab.active { background: var(--bg3); color: var(--accent); border-bottom: 2px solid var(--accent); }
+  .tab:hover:not(.active) { background: var(--bg3); color: var(--text); }
+
+  .tab-content { display: none; }
+  .tab-content.active {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .workflow-item {
+    background: var(--bg3);
+    padding: 24px 26px;
+  }
+
+  .workflow-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    opacity: 0.7;
+  }
+
+  .workflow-item h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--white);
+    margin-bottom: 7px;
+  }
+
+  .workflow-item p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  .workflow-saving {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.04em;
+  }
+
+  /* PROCESS */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .process-step {
+    background: var(--bg);
+    padding: 36px 28px;
+  }
+
+  .step-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 56px;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 18px;
+    transition: color 0.3s;
+  }
+  .process-step:hover .step-num { color: rgba(212,168,83,0.2); }
+
+  .process-step h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .process-step p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .step-duration {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-top: 16px;
+    text-transform: uppercase;
+  }
+
+  /* INDUSTRIES */
+  .industries {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .industry-card {
+    background: var(--bg2);
+    padding: 36px;
+    display: flex;
+    gap: 20px;
+  }
+
+  .industry-icon { font-size: 32px; flex-shrink: 0; line-height: 1; margin-top: 3px; }
+
+  .industry-card h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .industry-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  .industry-examples { margin-top: 12px; display: flex; gap: 7px; flex-wrap: wrap; }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    border: 1px solid rgba(212,168,83,0.3);
+    padding: 3px 8px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  .about-credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--border);
+    margin-top: 36px;
+  }
+
+  .credential {
+    background: var(--bg2);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .credential-icon { font-size: 18px; flex-shrink: 0; }
+
+  .credential-text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .credential-text span { display: block; color: var(--muted); font-size: 10px; margin-top: 2px; }
+
+  .about-quote {
+    background: var(--bg3);
+    border-left: 3px solid var(--accent);
+    padding: 28px 32px;
+    margin-top: 36px;
+  }
+  .about-quote p { font-size: 16px; color: var(--text); line-height: 1.7; font-style: italic; }
+  .about-quote cite {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-top: 14px;
+    font-style: normal;
+    letter-spacing: 0.07em;
+  }
+
+  .stack-box {
+    margin-top: 28px;
+    background: var(--bg3);
+    padding: 28px;
+    border: 1px solid var(--border);
+  }
+
+  /* FAQ */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .faq-item { background: var(--bg2); }
+
+  .faq-question {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--white);
+    padding: 22px 26px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+    user-select: none;
+  }
+  .faq-question::-webkit-details-marker { display: none; }
+  .faq-question::after {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  details[open] .faq-question::after { transform: rotate(45deg); }
+
+  .faq-answer {
+    padding: 18px 26px 22px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    border-top: 1px solid var(--border);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--accent);
+    text-align: center;
+    padding: 80px 40px;
+  }
+  .cta-section h2 { color: var(--bg); margin-bottom: 12px; }
+  .cta-section p { color: rgba(12,12,11,0.65); font-size: 17px; max-width: 460px; margin: 0 auto 40px; }
+
+  .btn-dark {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: var(--bg);
+    padding: 16px 36px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-dark:hover { background: var(--bg2); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 36px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-brand { font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .footer-brand strong { color: var(--accent); }
+  .footer-note { font-family: var(--font-mono); font-size: 10px; color: var(--border); letter-spacing: 0.05em; }
+
+  /* DIVIDER */
+  .divider { width: 100%; height: 1px; background: var(--border); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.5s 0.1s ease both; }
+  .hero h1 { animation: fadeUp 0.5s 0.2s ease both; }
+  .hero-sub { animation: fadeUp 0.5s 0.3s ease both; }
+  .hero-actions { animation: fadeUp 0.5s 0.4s ease both; }
+  .hero-stats { animation: fadeUp 0.5s 0.5s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 860px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .section-wrap, .section-full-wrap { padding: 60px 20px; }
+    .hero { padding: 70px 20px 50px; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .tab-content.active { grid-template-columns: 1fr; }
+    .industries { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Machine Vipers / AI Automation</a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#pakiety">Pakiety</a></li>
+    <li><a href="#przyklady">Przykłady</a></li>
+    <li><a href="#proces">Proces</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#kontakt" class="nav-cta">Porozmawiajmy →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-eyebrow">Machine Vipers · AI Automatyzacja back-office</div>
+  <h1>Twój back&#8209;office<br>na <em>autopilocie.</em></h1>
+  <p class="hero-sub">Wdrażam automatyzacje, które zastępują ręczną robotę — bez zatrudniania programistów, bez miesięcy wdrożenia.</p>
+  <div class="hero-actions">
+    <a href="#kontakt" class="btn-primary">Umów bezpłatną rozmowę →</a>
+    <a href="#pakiety" class="btn-ghost">Zobacz pakiety</a>
+  </div>
+
+</div>
+
+<!-- PROBLEM -->
+<div class="section-full-wrap" id="problem">
+  <div class="section-full-inner">
+    <div class="section-tag">Problem</div>
+    <h2>Znasz to uczucie?</h2>
+    <p class="section-lead">Firma rośnie, ale procesy wciąż opierają się na Excelu, ręcznym kopiowaniu i "pamiętaj żeby wysłać ten email".</p>
+    <div class="problem-grid">
+      <div class="problem-item">
+        <div class="problem-icon">📋</div>
+        <h3>Dane przepisywane ręcznie</h3>
+        <p>Ten sam lead wpisywany do CRM, arkusza i maila. Trzy razy. Przez trzy osoby. Z trzema różnymi błędami.</p>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">📧</div>
+        <h3>Follow-up "jak ktoś pamięta"</h3>
+        <p>Oferty wysłane w piątek, odpowiedź w środę następnego tygodnia — jeśli ktoś w ogóle się przypomniał.</p>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">📊</div>
+        <h3>Raporty na żądanie</h3>
+        <p>Chcesz wiedzieć jak szło w zeszłym tygodniu? Ktoś musi spędzić godzinę na składaniu danych z czterech miejsc.</p>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">💸</div>
+        <h3>Faktury z opóźnieniem</h3>
+        <p>Wystawienie faktury "jak skończymy projekt" zamiast automatycznie. Cash flow cierpi, relacja z klientem też.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<div class="section-wrap" id="pakiety">
+  <div class="section-tag">Oferta</div>
+  <h2>Trzy drogi do automatyzacji</h2>
+  <p class="section-lead">Każdy pakiet to gotowe, działające wdrożenie — nie konsultacja. Workflow uruchomiony na Twoich danych, w Twoich narzędziach.</p>
+  <div class="packages-grid">
+    <div class="package-card">
+      <div class="package-name">Starter</div>
+      <div class="package-price">od <strong>2 500 zł</strong> netto · jednorazowo</div>
+      <p class="package-desc">Jeden kluczowy workflow, który od razu odciąża Twój zespół. Idealny punkt startowy.</p>
+      <ul class="package-features">
+        <li>1 automatyzacja end-to-end</li>
+        <li>Integracja z Twoimi narzędziami (CRM, email, arkusze)</li>
+        <li>Testy i uruchomienie produkcyjne</li>
+        <li>Dokumentacja + 30 dni wsparcia</li>
+        <li>Czas wdrożenia: 3–5 dni roboczych</li>
+      </ul>
+      <a href="#kontakt" class="btn-ghost" style="display:block; text-align:center;">Zacznij tutaj →</a>
+    </div>
+
+    <div class="package-card featured">
+      <div class="package-badge">Najpopularniejszy</div>
+      <div class="package-name">Growth</div>
+      <div class="package-price">od <strong>6 500 zł</strong> netto · jednorazowo</div>
+      <p class="package-desc">Pakiet 3–5 automatyzacji tworzących spójny system. Efekty widoczne w ciągu pierwszego tygodnia.</p>
+      <ul class="package-features">
+        <li>3–5 automatyzacji end-to-end</li>
+        <li>Audyt procesów przed wdrożeniem</li>
+        <li>Lead capture + follow-up + fakturowanie</li>
+        <li>Dashboard z kluczowymi metrykami</li>
+        <li>Dokumentacja + 60 dni wsparcia</li>
+        <li>Czas wdrożenia: 2–3 tygodnie</li>
+      </ul>
+      <a href="#kontakt" class="btn-primary" style="display:block; text-align:center;">Umów rozmowę →</a>
+    </div>
+
+    <div class="package-card">
+      <div class="package-name">Transform</div>
+      <div class="package-price">od <strong>14 000 zł</strong> netto · projekt</div>
+      <p class="package-desc">Kompleksowa automatyzacja back-office. Sprzedaż, operacje, finanse — połączone w jeden sprawny system.</p>
+      <ul class="package-features">
+        <li>8–15 automatyzacji zintegrowanych ze sobą</li>
+        <li>Pełny audyt i mapa procesów</li>
+        <li>Wdrożenie etapowe z priorytetyzacją ROI</li>
+        <li>Szkolenie zespołu + runbooki</li>
+        <li>Dokumentacja + 90 dni wsparcia</li>
+        <li>Dedykowany Slack do komunikacji</li>
+      </ul>
+      <a href="#kontakt" class="btn-ghost" style="display:block; text-align:center;">Zapytaj o wycenę →</a>
+    </div>
+  </div>
+</div>
+
+<!-- WORKFLOWS -->
+<div class="section-full-wrap" id="przyklady">
+  <div class="section-full-inner">
+    <div class="section-tag">Przykłady</div>
+    <h2>Co konkretnie wdrażam</h2>
+    <p class="section-lead">Wybierz kategorię — konkretne procesy i realne oszczędności czasu.</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('sprzedaz', this)">Sprzedaż & CRM</button>
+      <button class="tab" onclick="showTab('marketing', this)">Marketing</button>
+      <button class="tab" onclick="showTab('operacje', this)">Operacje</button>
+      <button class="tab" onclick="showTab('klienci', this)">Obsługa klienta</button>
+    </div>
+
+    <div id="tab-sprzedaz" class="tab-content active">
+      <div class="workflow-item">
+        <div class="workflow-num">01 / Sprzedaż</div>
+        <h4>Automatyczne zbieranie leadów</h4>
+        <p>Formularz → CRM → tag źródłowy → Slack alert. Zero ręcznego wprowadzania. Każdy lead w systemie w ciągu sekund.</p>
+        <div class="workflow-saving">⏱ Oszczędność: 3–5 godz./tydzień</div>
+      </div>
+      <div class="workflow-item">
+        <div class="workflow-num">02 / Sprzedaż</div>
+        <h4>Sekwencja follow-up po kontakcie</h4>
+        <p>5 maili wg harmonogramu. Sekwencja zatrzymuje się automatycznie gdy klient odpowie — żadnego spamu.</p>
+        <div class="workflow-saving">⏱ Konwersja: +15–25% więcej zamkniętych leadów</div>
+      </div>
+      <div class="workflow-item">
+        <div class="workflow-num">03 / Sprzedaż</div>
+        <h4>Generowanie ofert z szablonu</h4>
+        <p>Zamknięcie dealu w CRM → automatyczny PDF z danymi klienta → gotowy draft do wysyłki.</p>
+        <div class="workflow-saving">⏱ Oszczędność: 45 min/oferta</div>
+      </div>
+    </div>
+
+    <div id="tab-marketing" class="tab-content">
+      <div class="workflow-item">
+        <div class="workflow-num">01 / Marketing</div>
+        <h4>Planowanie treści social media</h4>
+        <p>Google Sheet z kalendarzem → automatyczne zakolejkowanie postów na tydzień do przodu.</p>
+        <div class="workflow-saving">⏱ Oszczędność: 2–3 godz./tydzień</div>
+      </div>
+      <div class="workflow-item">
+        <div class="workflow-num">02 / Marketing</div>
+        <h4>Recycling contentu</h4>
+        <p>Nowy wpis na blogu → 5 kluczowych wniosków → gotowe posty do social media. Automatycznie.</p>
+        <div class="workflow-saving">⏱ Oszczędność: 1–2 godz./post</div>
+      </div>
+      <div class="workflow-item">
+        <div class="workflow-num">03 / Marketing</div>
+        <h4>Prośby o opinie po projekcie</h4>
+        <p>7 dni po zamknięciu projektu → mail z linkiem do Google Review + jeden gentle reminder jeśli brak odpowiedzi.</p>
+        <div class="workflow-saving">⏱ Efekt: 3–4x więcej opinii</div>
+      </div>
+    </div>
+
+    <div id="tab-operacje" class="tab-content">
+      <div class="workflow-item">
+        <div class="workflow-num">01 / Operacje</div>
+        <h4>Automatyczne fakturowanie</h4>
+        <p>Milestone oznaczony jako ukończony → faktura PDF z szablonu → wysłana do klienta automatycznie.</p>
+        <div class="workflow-saving">⏱ Oszczędność: 1–3 godz./tydzień</div>
+      </div>
+      <div class="workflow-item">
+        <div class="workflow-num">02 / Operacje</div>
+        <h4>Przypomnienia o zaległych płatnościach</h4>
+        <p>Dzień 7: uprzejmy reminder. Dzień 14: mocniejszy. Dzień 21: alert do Ciebie. Zero awkward ręcznych followupów.</p>
+        <div class="workflow-saving">⏱ Efekt: szybszy cashflow</div>
+      </div>
+      <div class="workflow-item">
+        <div class="workflow-num">03 / Operacje</div>
+        <h4>Tygodniowy raport biznesowy</h4>
+        <p>Co poniedziałek o 7:00 — sprzedaż, nowi klienci, otwarte sprawy. Wszystko w jednym emailu.</p>
+        <div class="workflow-saving">⏱ Oszczędność: 2 godz./tydzień</div>
+      </div>
+    </div>
+
+    <div id="tab-klienci" class="tab-content">
+      <div class="workflow-item">
+        <div class="workflow-num">01 / Klienci</div>
+        <h4>Onboarding nowego klienta</h4>
+        <p>Deal zamknięty → welcome mail → folder w Drive → zadanie dla PM → zaproszenie do Slacka. W 2 minuty.</p>
+        <div class="workflow-saving">⏱ Oszczędność: 45 min/klient</div>
+      </div>
+      <div class="workflow-item">
+        <div class="workflow-num">02 / Klienci</div>
+        <h4>Badanie NPS</h4>
+        <p>30 dni od startu → automatyczna ankieta. Wynik 9–10: prośba o opinię. Poniżej 7: alert do CS teamu.</p>
+        <div class="workflow-saving">⏱ Efekt: wczesne wykrycie problemów</div>
+      </div>
+      <div class="workflow-item">
+        <div class="workflow-num">03 / Klienci</div>
+        <h4>Routing zgłoszeń supportowych</h4>
+        <p>Nowe zgłoszenie → klasyfikacja → przekierowanie do właściwej osoby → automatyczny timer SLA.</p>
+        <div class="workflow-saving">⏱ Oszczędność: 30 min/dzień</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div class="section-wrap" id="proces">
+  <div class="section-tag">Jak to działa</div>
+  <h2>Od rozmowy do<br>działającego systemu</h2>
+  <p class="section-lead">Prosty, przewidywalny proces — bez żadnych niespodzianek.</p>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h3>Diagnoza (bezpłatna)</h3>
+      <p>30-minutowa rozmowa. Patrzę na Twoje procesy i wskazuję miejsca, gdzie automatyzacja zwróci się najszybciej.</p>
+      <div class="step-duration">30 minut</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h3>Mapa i priorytetyzacja</h3>
+      <p>Dokładne zmapowanie procesów. Priorytetyzacja według ROI — zaczynamy od tego co boli najbardziej.</p>
+      <div class="step-duration">1–2 dni</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h3>Wdrożenie</h3>
+      <p>Buduję automatyzacje na Twoich danych, w Twoich narzędziach. Testuję na realnych przypadkach zanim puszczę na produkcję.</p>
+      <div class="step-duration">3–14 dni</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h3>Handover i wsparcie</h3>
+      <p>Dokumentacja, krótkie szkolenie, runbooki. Jesteś w pełni samodzielny — plus masz moje wsparcie jeśli coś się zmieni.</p>
+      <div class="step-duration">Ongoing</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO FOR -->
+<div class="section-full-wrap">
+  <div class="section-full-inner">
+    <div class="section-tag">Dla kogo</div>
+    <h2>Firmy, z którymi pracuję</h2>
+    <p class="section-lead">Skupiam się na polskich MŚP, które rosną i potrzebują systemów — a nie chcą zatrudniać IT.</p>
+    <div class="industries">
+      <div class="industry-card">
+        <div class="industry-icon">🏭</div>
+        <div>
+          <h3>Produkcja & Manufacturing</h3>
+          <p>Automatyzacja raportowania, zamówień, kontroli jakości i komunikacji z dostawcami. Mniej arkuszy, więcej czasu na produkcję.</p>
+          <div class="industry-examples">
+            <span class="tag">ERP integracje</span>
+            <span class="tag">Raporty produkcji</span>
+            <span class="tag">Zamówienia</span>
+          </div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🤝</div>
+        <div>
+          <h3>Usługi B2B</h3>
+          <p>Lead capture, follow-up, onboarding klientów, fakturowanie — cały cykl obsługi klienta bez ręcznej roboty.</p>
+          <div class="industry-examples">
+            <span class="tag">CRM automation</span>
+            <span class="tag">Fakturowanie</span>
+            <span class="tag">Onboarding</span>
+          </div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🛒</div>
+        <div>
+          <h3>Handel & E-commerce</h3>
+          <p>Zamówienia, stany magazynowe, powiadomienia klientów i synchronizacja platform bez ręcznych interwencji.</p>
+          <div class="industry-examples">
+            <span class="tag">Stany magazynowe</span>
+            <span class="tag">Powiadomienia</span>
+            <span class="tag">Zwroty</span>
+          </div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">⚙️</div>
+        <div>
+          <h3>Każda firma 10–100 osób</h3>
+          <p>Jeśli Twój zespół spędza czas na powtarzalnych zadaniach zamiast na tym co ważne — mamy temat do rozmowy.</p>
+          <div class="industry-examples">
+            <span class="tag">Procesy operacyjne</span>
+            <span class="tag">Reporting</span>
+            <span class="tag">Back-office</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section-full-wrap" id="o-mnie" style="background: var(--bg);">
+  <div class="section-full-inner">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">O nas</div>
+        <h2>Zespół specjalistów.<br>Nie agencja.</h2>
+        <p style="font-size:16px; color:var(--muted); line-height:1.75; margin-bottom:16px;">Jesteśmy czwórką praktyków z doświadczeniem w product managemencie, inżynierii, automatyzacji i wdrożeniach B2B. Nie oddajemy projektów podwykonawcom — każde wdrożenie robimy sami.</p>
+        <p style="font-size:16px; color:var(--muted); line-height:1.75;">Nie budujemy automatyzacji dla samej automatyzacji. Zaczynamy od procesów, które kosztują Twój zespół najwięcej czasu — i tam wdrażamy najpierw.</p>
+        <div class="about-credentials">
+          <div class="credential">
+            <div class="credential-icon">🔧</div>
+            <div class="credential-text">Doświadczenie w złożonych wdrożeniach hardware i software<span>Systemy wizyjne, robotyka, platformy SaaS</span></div>
+          </div>
+          <div class="credential">
+            <div class="credential-icon">🏢</div>
+            <div class="credential-text">Praca z klientami B2B w różnych branżach<span>Produkcja, usługi, handel, technologia</span></div>
+          </div>
+          <div class="credential">
+            <div class="credential-icon">🛠️</div>
+            <div class="credential-text">Done-for-you — wdrażamy, nie tylko doradzamy<span>Od audytu procesów do działającego systemu</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="stack-box" style="margin-top:0;">
+          <div class="section-tag" style="margin-bottom:14px;">Stack technologiczny</div>
+          <div style="display:flex; flex-wrap:wrap; gap:7px;">
+            <span class="tag">n8n</span>
+            <span class="tag">Claude API</span>
+            <span class="tag">Make / Zapier</span>
+            <span class="tag">Airtable</span>
+            <span class="tag">Notion</span>
+            <span class="tag">Slack</span>
+            <span class="tag">Google Workspace</span>
+            <span class="tag">Stripe</span>
+            <span class="tag">Brevo</span>
+          </div>
+        </div>
+        <div style="margin-top:16px; background:var(--bg2); border:1px solid var(--border); padding:28px;">
+          <p style="font-family:var(--font-mono); font-size:12px; color:var(--muted); line-height:1.8;">Działamy jako zewnętrzny zespół wdrożeniowy — bez długich kontraktów na start, bez miesięcy planowania. Pierwsza rozmowa jest bezpłatna.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="section-wrap" id="faq">
+  <div class="section-tag">FAQ</div>
+  <h2>Częste pytania</h2>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary class="faq-question">Czy muszę mieć już jakieś narzędzia / systemy?</summary>
+      <p class="faq-answer">Niekoniecznie. Mogę pracować z tym co już masz — Gmail, arkusze, proste CRM. Mogę też zaproponować sensowny, tani stack jeśli zaczynasz od zera. Nie wymuszam konkretnych narzędzi — dobieram je do Twojej sytuacji.</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-question">Jak długo trwa wdrożenie?</summary>
+      <p class="faq-answer">Starter: 3–5 dni roboczych. Growth: 2–3 tygodnie. Transform: 4–8 tygodni. Zawsze zaczynam od procesów z najwyższym ROI — szybko widzisz pierwsze efekty.</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-question">Co się stanie jeśli coś przestanie działać?</summary>
+      <p class="faq-answer">Każde wdrożenie obejmuje monitoring i dokumentację runbooków. Buduję automatyzacje z alertami — jeśli coś się wywróci, dostaniesz powiadomienie zanim zdążysz to zauważyć ręcznie.</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-question">Czy będę zależny od Ciebie po wdrożeniu?</summary>
+      <p class="faq-answer">Zależy mi żebyś nie był. Każde wdrożenie kończy się dokumentacją i krótkim szkoleniem — Twój team rozumie jak to działa i może wprowadzać proste zmiany samodzielnie.</p>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-question">Dla jak dużych firm to działa?</summary>
+      <p class="faq-answer">Pracuję głównie z firmami 10–100 osób. Na tym etapie procesy są już dość złożone żeby automatyzacja miała sens, ale wystarczająco elastyczne żeby można było działać szybko bez miesięcy projektowania.</p>
+    </details>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="kontakt">
+  <h2>Ile czasu tracisz<br>w tym tygodniu?</h2>
+  <p>Bezpłatna 30-minutowa rozmowa — pokażę Ci 3 miejsca, które zwrócą się najszybciej.</p>
+  <a href="/cdn-cgi/l/email-protection#0f6b6e62666e614f7f7d606b7a6c7b7f7d60656a6c7b636e6d216c6062" class="btn-dark">Napisz: <span class="__cf_email__" data-cfemail="aecacfc3c7cfc0eededcc1cadbcddadedcc1c4cbcddac2cfcc80cdc1c3">[email&#160;protected]</span> →</a>
+</div>
+
+<footer>
+  <div class="footer-brand">
+    <strong>Machine Vipers</strong> · AI Automatyzacja dla polskich MŚP
+  </div>
+  <div class="footer-note">WARSZAWA · POLSKA · 2026</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.problem-item, .package-card, .process-step, .i
